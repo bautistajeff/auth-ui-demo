@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login & Signup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      height: 400px;
+      width: 200%;
+      max-width: 400px;
+      text-align: center;
+      background-color: aqua;
+      border-radius: 30px;
+      align-self: center;
+      align-content: center;
+    }
+
+    .toggle-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .toggle-buttons button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 12px 0;
+      border: none;
+      border-radius: 30px;
+      background-color: aqua;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-buttons button.active {
+      background-color: white;
+      color: #000;
+    }
+
+    .form {
+      display: none;
+      flex-direction: column;
+    }
+
+    .form.active {
+      display: flex;
+      gap: 15px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      height: 50px;
+      width: 350px;
+      align-self: center;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      text-align: center;
+    }
+
+    button[type="submit"],
+    .login-btn {
+      height: 50px;
+      width: 350px;
+      align-self: center;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9em;
+      justify-content: center;
+    }
+
+    .forgot {
+      color: #0066cc;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="toggle-buttons">
+      <button id="signupBtn" class="active">SIGN UP</button>
+      <button id="signinBtn">SIGN IN</button>
+    </div>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" class="form active">
+      <input type="text" placeholder="User Name" required />
+      <input type="password" placeholder="Create a Password" required />
+      <button type="submit">SUBMIT</button>
+      <label class="checkbox">
+        <input type="checkbox" />
+        <span class="checkmark"></span>
+        Remember Me
+      </label>
+    </form>
+
+    <!-- Sign In Form -->
+    <form id="signinForm" class="form">
+      <input type="text" placeholder="Enter Your User Name" required />
+      <input type="password" placeholder="Enter Your Password" required />
+      <button type="submit" class="login-btn">Log In</button>
+      <a href="#" class="forgot">Forgot Password</a>
+    </form>
+  </div>
+
+  <script>
+    const signupBtn = document.getElementById('signupBtn');
+    const signinBtn = document.getElementById('signinBtn');
+    const signupForm = document.getElementById('signupForm');
+    const signinForm = document.getElementById('signinForm');
+
+    signupBtn.addEventListener('click', () => {
+      signupBtn.classList.add('active');
+      signinBtn.classList.remove('active');
+      signupForm.classList.add('active');
+      signinForm.classList.remove('active');
+    });
+
+    signinBtn.addEventListener('click', () => {
+      signinBtn.classList.add('active');
+      signupBtn.classList.remove('active');
+      signinForm.classList.add('active');
+      signupForm.classList.remove('active');
+    });
+  </script>
+</body>
+  </html>
